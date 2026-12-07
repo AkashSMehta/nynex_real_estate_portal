@@ -1,0 +1,357 @@
+
+/* =================================
+   NYNEX NEWSLETTER & FOOTER
+================================= */
+
+.nynex-footer {
+  width: 100%;
+  background: #ffffff;
+  color: #071b3e;
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+}
+
+/* NEWSLETTER */
+
+.newsletter-wrapper {
+  width: 100%;
+  padding: 53px 5.5% 57px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.newsletter-box {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 140px;
+  margin: 0 auto;
+  padding: 30px 55px;
+  background: #071b45;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  box-sizing: border-box;
+}
+
+.newsletter-box h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.newsletter-form {
+  width: 48%;
+  max-width: 470px;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 30px;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 11px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.newsletter-form input::placeholder {
+  color: #d0d7e5;
+}
+
+.newsletter-form button {
+  height: 38px;
+  min-width: 70px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #071b45;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: "Montserrat", sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.newsletter-form button:hover {
+  background: #dce8ff;
+}
+
+.newsletter-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.newsletter-message {
+  width: 100%;
+  margin: -12px 0 0;
+  color: #ffffff;
+  font-size: 11px;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* FOOTER LINKS */
+
+.footer-links {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 52px 8%;
+  background: #f1f4ff;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 35px;
+  box-sizing: border-box;
+}
+
+.footer-link-column {
+  text-align: center;
+}
+
+.footer-link-column h3 {
+  margin: 0 0 10px;
+  color: #101828;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  font-family: "Montserrat", sans-serif;
+}
+
+.footer-link-column p {
+  margin: 0 0 20px;
+  color: #89909e;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+  font-family: "Montserrat", sans-serif;
+}
+
+.footer-link-divider {
+  width: 1px;
+  height: 108px;
+  background: #c2cbea;
+}
+
+.footer-explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 138px;
+  padding: 9px 17px;
+  border: none;
+  border-radius: 30px;
+  background: #071b45;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.25s ease;
+}
+
+.footer-explore-button:hover {
+  background: #1769d2;
+}
+
+.footer-explore-button span {
+  font-size: 13px;
+}
+
+.footer-coming-soon {
+  display: inline-block;
+  min-width: 100px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: #b9b9b5;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+}
+
+/* BOTTOM FOOTER */
+
+.footer-bottom {
+  width: 100%;
+  min-height: 115px;
+  padding: 24px 5%;
+  background: #ffffff;
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  box-sizing: border-box;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+}
+
+.footer-socials a {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #050505;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.25s ease;
+}
+
+.footer-socials a:hover {
+  background: #1769d2;
+  transform: translateY(-2px);
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #333333;
+  font-size: 8px;
+  font-weight: 400;
+  font-family: "Montserrat", sans-serif;
+  text-align: center;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .newsletter-wrapper {
+    padding: 45px 5%;
+  }
+
+  .newsletter-box {
+    padding: 28px 30px;
+    gap: 20px;
+  }
+
+  .newsletter-box h2 {
+    font-size: 19px;
+  }
+
+  .newsletter-form {
+    width: 48%;
+    min-width: 240px;
+  }
+
+  .footer-links {
+    padding: 45px 6%;
+    gap: 25px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .newsletter-wrapper {
+    padding: 35px 5%;
+  }
+
+  .newsletter-box {
+    min-height: auto;
+    padding: 27px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-radius: 10px;
+  }
+
+  .newsletter-box h2 {
+    font-size: 19px;
+  }
+
+  .newsletter-form {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    gap: 6px;
+  }
+
+  .newsletter-form input {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .newsletter-form button {
+    height: 36px;
+    min-width: 65px;
+    padding: 0 14px;
+    font-size: 9px;
+  }
+
+  .newsletter-message {
+    margin: -10px 0 0;
+    font-size: 10px;
+  }
+
+  .footer-links {
+    padding: 38px 7%;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-link-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .footer-link-column h3 {
+    font-size: 13px;
+  }
+
+  .footer-link-column p {
+    font-size: 10px;
+  }
+
+  .footer-bottom {
+    min-height: 105px;
+    padding: 22px 5%;
+    gap: 12px;
+  }
+
+  .footer-socials {
+    gap: 15px;
+  }
+
+  .footer-socials a {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .footer-bottom p {
+    font-size: 8px;
+  }
+}

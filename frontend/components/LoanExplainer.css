@@ -1,0 +1,435 @@
+
+.loan-section {
+  width: 100%;
+  padding: 90px 6%;
+  background: #f0f6fb;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.loan-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.loan-left,
+.loan-right {
+  min-width: 0;
+}
+
+.loan-steps-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.loan-eyebrow,
+.steps-eyebrow {
+  color: #66849d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0 0 18px;
+}
+
+.loan-left h2 {
+  max-width: 700px;
+  color: #172b3d;
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.loan-left h2 span {
+  color: #2876ad;
+}
+
+.loan-description {
+  color: #718292;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 17px 0 30px;
+}
+
+.loan-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.loan-card {
+  min-width: 0;
+  padding: 23px 18px;
+  background: #ffffff;
+  border: 1px solid #e3ebf1;
+  border-radius: 12px;
+}
+
+.loan-card p {
+  color: #8193a2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 16px;
+}
+
+.loan-card h3 {
+  color: #1c3449;
+  font-size: clamp(17px, 1.7vw, 25px);
+  font-weight: 650;
+  letter-spacing: -0.7px;
+  margin: 0 0 9px;
+  overflow-wrap: anywhere;
+}
+
+.loan-card span {
+  color: #8b9aa6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.loan-note {
+  color: #728392;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 25px 0;
+}
+
+.loan-note strong {
+  color: #304c62;
+  font-weight: 700;
+}
+
+.loan-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.loan-primary-button,
+.loan-secondary-button {
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.loan-primary-button {
+  background: #1e4f70;
+  color: #ffffff;
+}
+
+.loan-primary-button:hover {
+  background: #153d59;
+  transform: translateY(-2px);
+}
+
+.loan-secondary-button {
+  color: #315b78;
+  background: transparent;
+  border: 1px solid #b9ccda;
+}
+
+.loan-secondary-button:hover {
+  background: #e3edf5;
+}
+
+.loan-disclaimer {
+  color: #9aa8b2;
+  font-size: 9px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.loan-right {
+  width: 100%;
+}
+
+.loan-steps-card {
+  padding: 36px 32px;
+  background: #ffffff;
+  border: 1px solid #e2ebf1;
+  border-radius: 15px;
+  box-shadow: 0 15px 45px rgba(36, 71, 98, 0.05);
+}
+
+.steps-eyebrow {
+  font-size: 9px;
+  margin-bottom: 14px;
+}
+
+.loan-steps-card > h3 {
+  color: #20384c;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  margin: 0 0 30px;
+}
+
+.loan-step {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 13px;
+  padding: 20px 0;
+  border-top: 1px solid #edf1f4;
+}
+
+.loan-step > span {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #edf5fa;
+  color: #36769e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.loan-step h4 {
+  color: #30495e;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 2px 0 8px;
+}
+
+.loan-step p {
+  color: #81909d;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .loan-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .loan-right {
+    max-width: 650px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .loan-section {
+    padding: 65px 5%;
+  }
+
+  .loan-left h2 {
+    font-size: 32px;
+  }
+
+  .loan-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .loan-card {
+    padding: 20px;
+  }
+
+  .loan-card h3 {
+    font-size: 23px;
+  }
+
+  .loan-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loan-primary-button,
+  .loan-secondary-button {
+    width: 100%;
+  }
+
+  .loan-steps-card {
+    padding: 28px 22px;
+  }
+
+  .loan-steps-card > h3 {
+    font-size: 22px;
+  }
+}
+
+
+/* LOAN SECTION - OVERFLOW FIX */
+
+.loan-section,
+.loan-section * {
+  box-sizing: border-box;
+}
+
+.loan-container {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 36px;
+}
+
+.loan-left,
+.loan-right,
+.loan-steps-card,
+.loan-step,
+.loan-step > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.loan-steps-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.loan-step {
+  grid-template-columns: 38px minmax(0, 1fr);
+}
+
+.loan-step h4,
+.loan-step p {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (max-width: 1000px) {
+  .loan-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* TYPOGRAPHY CONSISTENCY */
+
+.loan-left h2 {
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.loan-description {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   INTERACTIVE LOAN ADJUSTMENTS
+========================================= */
+
+.loan-adjustments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+  padding: 22px;
+  border: 1px solid #e1e9f2;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  font-family: "Montserrat", sans-serif;
+}
+
+.loan-adjustment {
+  min-width: 0;
+}
+
+.loan-adjustment-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.loan-adjustment-heading label {
+  color: #52647a;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.loan-adjustment-heading strong {
+  color: #2876a4;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.loan-adjustment input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #dce5ef;
+  cursor: pointer;
+}
+
+.loan-adjustment input[type="range"]::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2876a4;
+  box-shadow: 0 0 0 1px #2876a4, 0 2px 6px rgba(0, 0, 0, 0.12);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.loan-adjustment input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2876a4;
+  box-shadow: 0 0 0 1px #2876a4;
+  cursor: pointer;
+}
+
+.loan-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11px;
+  color: #8998a9;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .loan-adjustments {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .loan-adjustments {
+    gap: 22px;
+    margin: 22px 0;
+    padding: 18px 15px;
+  }
+
+  .loan-adjustment-heading label {
+    font-size: 10px;
+  }
+}

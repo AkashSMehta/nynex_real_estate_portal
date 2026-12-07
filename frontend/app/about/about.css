@@ -1,0 +1,685 @@
+/* =========================================
+   ABOUT PAGE — NYNEX
+========================================= */
+
+.about-page {
+    width: 100%;
+    background: #ffffff;
+    color: #17243d;
+    font-family: "Montserrat", sans-serif;
+    overflow: hidden;
+}
+
+.about-page * {
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+.about-page a {
+    text-decoration: none;
+}
+
+/* =========================================
+   WHO WE ARE
+========================================= */
+
+.about-intro {
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 35px 0 75px;
+    display: grid;
+    grid-template-columns: 0.75fr 2.5fr;
+    gap: 45px;
+}
+
+.about-intro-title h1 {
+    margin: 0;
+    color: #111111;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.about-intro-content p {
+    margin: 0;
+    color: #555555;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.about-intro-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.about-dark-button,
+.about-outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 43px;
+    padding: 0 19px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.about-dark-button {
+    background: #1d2b38;
+    color: #ffffff;
+    border: 1px solid #1d2b38;
+}
+
+.about-dark-button span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1d2b38;
+    font-size: 14px;
+}
+
+.about-dark-button:hover {
+    background: #2859c5;
+    border-color: #2859c5;
+}
+
+.about-outline-button {
+    border: 1px solid #aeb7c1;
+    background: #ffffff;
+    color: #1d2b38;
+}
+
+.about-outline-button:hover {
+    border-color: #2859c5;
+    color: #2859c5;
+}
+
+.about-mic-icon {
+    font-size: 14px;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.about-section-title {
+    margin: 0;
+    color: #111111;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+
+/* =========================================
+   DIRECTORS
+========================================= */
+
+.about-directors {
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 0 90px;
+}
+
+.directors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.director-card {
+    position: relative;
+    min-width: 0;
+    height: 300px;
+    overflow: hidden;
+    background: #eeeeee;
+    cursor: pointer;
+}
+
+.director-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.director-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.5s ease;
+}
+
+/* Image zoom on hover */
+
+.director-card:hover .director-image img {
+    transform: scale(1.05);
+}
+
+/* Director information overlay */
+
+.director-overlay {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 25px;
+
+    background: linear-gradient(to top,
+            rgba(15, 29, 48, 0.95) 0%,
+            rgba(15, 29, 48, 0.65) 35%,
+            rgba(15, 29, 48, 0.05) 100%);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+/* Show overlay on hover */
+
+.director-card:hover .director-overlay,
+.director-card:focus-within .director-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.director-overlay h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.director-overlay p {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* =========================================
+   BUILDING TRUST
+========================================= */
+
+.about-trust {
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 0 90px;
+}
+
+.trust-heading {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.trust-heading h2 {
+    margin: 0;
+    color: #111111;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.trust-heading p {
+    margin: 0;
+    color: #858585;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.trust-values {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.trust-value-card {
+    grid-column: span 2;
+    min-width: 0;
+    min-height: 105px;
+    padding: 17px;
+    border: 0;
+    border-radius: 11px;
+    background: #f0f2f3;
+    color: #17243d;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.trust-value-card:nth-child(4) {
+    grid-column: span 4;
+}
+
+.trust-value-card:nth-child(5) {
+    grid-column: span 2;
+}
+
+.trust-value-card.active {
+    background: #26334e;
+    color: #ffffff;
+}
+
+.trust-value-card:nth-child(4).active {
+    background: #326baa;
+}
+
+.trust-value-number {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.trust-value-card h3 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.trust-value-card p {
+    margin: 0;
+    color: #858585;
+    font-size: 10px;
+    line-height: 1.5;
+    transition: color 0.25s ease;
+}
+
+.trust-value-card.active p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* =========================================
+   VISION
+========================================= */
+
+.about-vision {
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 0 95px;
+}
+
+.about-vision h3 {
+    margin: 8px 0 22px;
+    color: #111111;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.about-vision p {
+    margin: 0;
+    color: #666666;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FAQ
+========================================= */
+
+.about-faq {
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 0 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+}
+
+.about-faq-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: #536b91;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.about-faq-heading h2 {
+    margin: 0;
+    color: #111111;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+}
+
+.about-faq-list {
+    width: 100%;
+}
+
+.about-faq-item {
+    border-bottom: 1px solid #dedede;
+}
+
+.about-faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 17px 10px;
+    border: 0;
+    background: transparent;
+    color: #111111;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.about-faq-icon {
+    flex-shrink: 0;
+    color: #2859c5;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.about-faq-answer {
+    margin: 0;
+    padding: 0 10px 17px;
+    color: #858585;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BOTTOM CTA
+========================================= */
+
+.about-bottom-cta {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 65px 5%;
+    background: #f1f5ff;
+}
+
+.about-cta-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    text-align: center;
+}
+
+.about-cta-column+.about-cta-column {
+    border-left: 1px solid #cbd5ed;
+}
+
+.about-cta-column h3 {
+    margin: 0 0 8px;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.about-cta-column p {
+    margin: 0 0 24px;
+    color: #858585;
+    font-size: 11px;
+}
+
+.about-cta-column .about-dark-button {
+    min-width: 155px;
+}
+
+.about-coming-soon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    min-height: 34px;
+    padding: 0 20px;
+    border-radius: 30px;
+    background: #b8b8b8;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .about-intro {
+        grid-template-columns: 1fr 2fr;
+        gap: 25px;
+    }
+
+    .director-card {
+        height: 260px;
+    }
+
+    .director-info {
+        padding: 20px 15px;
+    }
+
+    .trust-heading {
+        gap: 25px;
+    }
+
+    .about-faq {
+        gap: 35px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 30px 0 55px;
+    }
+
+    .about-intro-title h1 {
+        font-size: 21px;
+    }
+
+    .about-intro-content p {
+        font-size: 11px;
+        text-align: left;
+    }
+
+    .about-intro-actions {
+        gap: 8px;
+    }
+
+    .about-dark-button,
+    .about-outline-button {
+        min-height: 40px;
+        padding: 0 14px;
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .about-directors {
+        padding-bottom: 65px;
+    }
+
+    .about-section-title {
+        font-size: 16px;
+    }
+
+    .director-image img {
+        object-position: center top;
+    }
+
+    .director-info {
+        padding: 12px 8px;
+        background: linear-gradient(180deg,
+                rgba(10, 20, 35, 0) 15%,
+                rgba(10, 20, 35, 0.3) 45%,
+                rgba(10, 20, 35, 0.95) 100%);
+    }
+
+    .director-info h3 {
+        font-size: 9px;
+    }
+
+    .director-info p {
+        margin-top: 5px;
+        font-size: 7px;
+        line-height: 1.4;
+    }
+
+    .trust-heading {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin-bottom: 22px;
+    }
+
+    .trust-heading h2 {
+        font-size: 17px;
+    }
+
+    .trust-heading p {
+        font-size: 10px;
+    }
+
+    .trust-values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .trust-value-card,
+    .trust-value-card:nth-child(4),
+    .trust-value-card:nth-child(5) {
+        grid-column: span 1;
+        min-height: 115px;
+        padding: 12px;
+    }
+
+    .trust-value-card:nth-child(4) {
+        grid-column: span 2;
+    }
+
+    .trust-value-number {
+        font-size: 16px;
+    }
+
+    .trust-value-card h3 {
+        font-size: 10px;
+    }
+
+    .trust-value-card p {
+        font-size: 8px;
+    }
+
+    .about-trust {
+        padding-bottom: 65px;
+    }
+
+    .about-vision {
+        padding-bottom: 65px;
+    }
+
+    .about-vision h3 {
+        font-size: 11px;
+    }
+
+    .about-vision p {
+        font-size: 10px;
+    }
+
+    .about-faq {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-bottom: 65px;
+    }
+
+    .about-faq-heading h2 {
+        font-size: 26px;
+    }
+
+    .about-faq-question {
+        padding: 15px 5px;
+        font-size: 10px;
+    }
+
+    .about-faq-answer {
+        padding: 0 5px 15px;
+        font-size: 9px;
+    }
+
+    .about-bottom-cta {
+        grid-template-columns: 1fr;
+        padding: 35px 5%;
+    }
+
+    .about-cta-column {
+        min-height: 155px;
+    }
+
+    .about-cta-column+.about-cta-column {
+        border-left: 0;
+        border-top: 1px solid #cbd5ed;
+    }
+
+    .about-cta-column h3 {
+        font-size: 12px;
+    }
+
+    .about-cta-column p {
+        font-size: 10px;
+    }
+
+    .directors-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        margin-top: 18px;
+    }
+
+    .director-card {
+        height: 190px;
+    }
+
+    .director-overlay {
+        padding: 10px 7px;
+    }
+
+    .director-overlay h3 {
+        font-size: 9px;
+    }
+
+    .director-overlay p {
+        font-size: 7px;
+        line-height: 1.4;
+    }
+}

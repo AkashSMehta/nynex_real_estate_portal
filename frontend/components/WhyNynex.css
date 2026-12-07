@@ -1,0 +1,270 @@
+
+/* WHY NYNEX SECTION */
+
+.why-nynex {
+  width: 100%;
+  padding: 70px 4%;
+  background: #ffffff;
+  color: #171717;
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+}
+
+.why-nynex * {
+  box-sizing: border-box;
+}
+
+/* MAIN TWO-COLUMN SECTION */
+
+.why-main {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 70px;
+  align-items: start;
+}
+
+/* LEFT INTRO */
+
+.why-intro {
+  padding-top: 5px;
+}
+
+.why-eyebrow {
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  color: #173d72;
+  margin: 0 0 20px;
+}
+
+.why-intro h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: #151515;
+  margin: 0 0 18px;
+}
+
+.why-intro-description {
+  max-width: 480px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #666666;
+  margin: 0;
+}
+
+/* TIMELINE */
+
+.why-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 0 0 10px;
+}
+
+.why-timeline-line {
+  position: absolute;
+  top: 14px;
+  bottom: 30px;
+  left: 13px;
+  width: 1px;
+  background: #d9d9d9;
+  z-index: 0;
+}
+
+.why-timeline-progress {
+  width: 2px;
+  background: #0b2348;
+  transition: height 0.5s ease;
+}
+
+.why-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+
+.why-step.active {
+  opacity: 1;
+}
+
+.why-step-number {
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #dedede;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.4s ease;
+}
+
+.why-step.active .why-step-number {
+  background: #092449;
+}
+
+.why-step-content {
+  padding-top: 0;
+}
+
+.why-step-content h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #171717;
+  margin: -2px 0 3px;
+}
+
+.why-step-content p {
+  max-width: 360px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #777777;
+  margin: 0;
+}
+
+/* STATISTICS */
+
+.why-statistics {
+  width: 100%;
+  max-width: 1440px;
+  margin: 80px auto 0;
+  padding: 24px 0 20px;
+  border-top: 1px solid #d6d6d6;
+  border-bottom: 1px solid #d6d6d6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.why-stat {
+  padding: 0 20px;
+  text-align: left;
+}
+
+.why-stat h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #171717;
+  margin: 0 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.why-stat p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #555555;
+  margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .why-nynex {
+    padding: 55px 5%;
+  }
+
+  .why-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .why-intro h2 {
+    font-size: 30px;
+  }
+
+  .why-step-content h3 {
+    font-size: 17px;
+  }
+
+  .why-step-content p {
+    font-size: 10px;
+  }
+
+  .why-statistics {
+    margin-top: 60px;
+  }
+
+  .why-stat {
+    padding: 0 12px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .why-nynex {
+    padding: 45px 6%;
+  }
+
+  .why-main {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .why-intro h2 {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .why-intro-description {
+    font-size: 12px;
+  }
+
+  .why-timeline {
+    gap: 28px;
+  }
+
+  .why-step {
+    gap: 15px;
+  }
+
+  .why-step-content h3 {
+    font-size: 17px;
+  }
+
+  .why-step-content p {
+    font-size: 11px;
+  }
+
+  .why-statistics {
+    margin-top: 45px;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 28px;
+    padding: 22px 0;
+  }
+
+  .why-stat {
+    padding: 0 10px;
+  }
+
+  .why-stat h3 {
+    font-size: 21px;
+  }
+
+  .why-stat p {
+    font-size: 10px;
+  }
+}
