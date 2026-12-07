@@ -1,8 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
-import { useParams } from "next/navigation";
+import { use, useState } from "react";
 import "./property.css";
 import SiteHeader from "@/components/SiteHeader";
 import NewsletterFooter from "@/components/NewsletterFooter";
@@ -550,9 +549,12 @@ const similarHomes = [
   },
 ];
 
-export default function PropertyPage() {
-  const params = useParams<{ slug: string }>();
-  const slug = params.slug;
+export default function PropertyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params);
 
   const property = sampleProperties[slug] ?? budgetProperties[slug];
 
