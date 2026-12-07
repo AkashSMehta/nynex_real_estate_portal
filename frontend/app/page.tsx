@@ -15,41 +15,87 @@ import SiteHeader from "@/components/SiteHeader";
 
 type SpeechResultEvent = {
   results: ArrayLike<
-    ArrayLike<{ transcript: string }>
+    ArrayLike<{ transcript: string }> & { isFinal?: boolean }
   >;
   resultIndex: number;
+};
+
+type SpeechErrorEvent = {
+  error: string;
+  message?: string;
 };
 
 type SpeechRecognitionInstance = {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
+  processLocally?: boolean;
   onresult: ((event: SpeechResultEvent) => void) | null;
-  onerror: ((event: { error: string }) => void) | null;
+  onerror: ((event: SpeechErrorEvent) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
+  abort?: () => void;
 };
 
-type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
+type SpeechRecognitionConstructor = {
+  new (): SpeechRecognitionInstance;
+  available?: (options: {
+    langs: string[];
+    processLocally?: boolean;
+  }) => Promise<string>;
+  install?: (options: {
+    langs: string[];
+  }) => Promise<boolean>;
+};
+
+type SpeechWindow = Window & {
+  SpeechRecognition?: SpeechRecognitionConstructor;
+  webkitSpeechRecognition?: SpeechRecognitionConstructor;
+};
 
 export default function Home() {
   const [query, setQuery] = useState("");
   const router = useRouter();
+
   const spokenQueryRef = useRef("");
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const hasErrorRef = useRef(false);
+
   const [isListening, setIsListening] = useState(false);
   const [message, setMessage] = useState("");
   const [budget, setBudget] = useState(25);
 
-  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const getSpeechErrorMessage = (error: string) => {
+    switch (error) {
+      case "not-allowed":
+      case "service-not-allowed":
+        return "Microphone or speech recognition access is blocked. Please check your browser permissions and microphone settings.";
 
-  const startListening = () => {
+      case "no-speech":
+        return "We couldn't hear anything. Please speak clearly and try again.";
+
+      case "audio-capture":
+        return "We couldn't access your microphone. Please check that it is connected and not being used by another application.";
+
+      case "network":
+        return "Your browser couldn't connect to its speech recognition service. Check your internet connection, browser speech settings, or try another supported browser.";
+
+      case "language-not-supported":
+        return "Your browser does not support the selected recognition language. Please try again with a supported language.";
+
+      case "aborted":
+        return "Voice search was stopped. Tap the microphone to try again.";
+
+      default:
+        return `Voice search failed (${error || "unknown error"}). Please try again or type your search.`;
+    }
+  };
+
+  const startListening = async () => {
     setMessage("");
 
-    const browserWindow = window as Window & {
-      SpeechRecognition?: SpeechRecognitionConstructor;
-      webkitSpeechRecognition?: SpeechRecognitionConstructor;
-    };
+    const browserWindow = window as SpeechWindow;
 
     const SpeechRecognition =
       browserWindow.SpeechRecognition ||
@@ -57,71 +103,151 @@ export default function Home() {
 
     if (!SpeechRecognition) {
       setMessage(
-        "Voice search is not supported in this browser. Please try Google Chrome or Microsoft Edge."
+        "Voice search is not supported in this browser. Please use a compatible version of Chrome or Edge, or type your search."
       );
       return;
     }
 
-    if (isListening && recognitionRef.current) {
+    // Stop recognition if it is already running.
+    if (recognitionRef.current && isListening) {
       recognitionRef.current.stop();
       setIsListening(false);
       return;
     }
 
-    const recognition = new SpeechRecognition();
-
-    recognition.lang = "en-IN";
-    recognition.continuous = false;
-    recognition.interimResults = true;
-
-    recognition.onresult = (event) => {
-      let transcript = "";
-
-      for (let i = 0; i < event.results.length; i++) {
-        transcript += event.results[i][0].transcript + " ";
-      }
-
-      const spokenText = transcript.trim();
-
-      spokenQueryRef.current = spokenText;
-      setQuery(spokenText);
-    };
-
-    recognition.onerror = (event) => {
-      setIsListening(false);
-      spokenQueryRef.current = "";
-
-      if (event.error === "not-allowed") {
-        setMessage(
-          "Microphone access was blocked. Please allow microphone access in your browser."
-        );
-      } else if (event.error === "no-speech") {
-        setMessage("We couldn't hear anything. Please try speaking again.");
-      } else {
-        setMessage("Something went wrong with voice search. Please try again.");
-      }
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-
-      const finalQuery = spokenQueryRef.current.trim();
-
-      if (finalQuery) {
-        setQuery(finalQuery);
-
-        router.push(`/search?q=${encodeURIComponent(finalQuery)}`);
-      }
-    };
-
-    recognitionRef.current = recognition;
+    // Reset previous recognition data.
+    spokenQueryRef.current = "";
+    hasErrorRef.current = false;
 
     try {
+      const recognition = new SpeechRecognition();
+
+      // Default language for Nynex voice search.
+      recognition.lang = "en-IN";
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      /*
+       * ON-DEVICE SPEECH RECOGNITION
+       *
+       * Use local recognition only when the browser
+       * explicitly confirms that the English model is available.
+       *
+       * Otherwise, retain the browser's normal recognition mode.
+       */
+
+      if (
+        SpeechRecognition.available &&
+        "processLocally" in recognition
+      ) {
+        try {
+          const availability = await SpeechRecognition.available({
+            langs: ["en-IN"],
+            processLocally: true,
+          });
+
+          if (availability === "available") {
+            recognition.processLocally = true;
+          } else if (availability === "downloadable") {
+            setMessage(
+              "An on-device speech language model is available to download in your browser. Please install it in browser settings and try again."
+            );
+          } else if (availability === "unavailable") {
+            // Continue with the browser's default recognition service.
+            recognition.processLocally = false;
+          }
+        } catch (localError) {
+          console.warn(
+            "On-device speech recognition check failed:",
+            localError
+          );
+        }
+      }
+
+      recognition.onresult = (event) => {
+        let finalTranscript = "";
+        let interimTranscript = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+          const result = event.results[i];
+          const transcript = result[0]?.transcript || "";
+
+          if (result.isFinal) {
+            finalTranscript += transcript + " ";
+          } else {
+            interimTranscript += transcript + " ";
+          }
+        }
+
+        const finalText = finalTranscript.trim();
+        const displayedText = (
+          finalTranscript + interimTranscript
+        ).trim();
+
+        if (finalText) {
+          spokenQueryRef.current = finalText;
+        }
+
+        if (displayedText) {
+          setQuery(displayedText);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        console.error("Voice search error:", {
+          error: event.error,
+          message: event.message,
+          language: recognition.lang,
+          userAgent: navigator.userAgent,
+        });
+
+        hasErrorRef.current = true;
+        setIsListening(false);
+
+        setMessage(getSpeechErrorMessage(event.error));
+
+        if (recognitionRef.current === recognition) {
+          recognitionRef.current = null;
+        }
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+
+        if (recognitionRef.current === recognition) {
+          recognitionRef.current = null;
+        }
+
+        // Never navigate after a recognition error.
+        if (hasErrorRef.current) {
+          return;
+        }
+
+        const finalQuery = spokenQueryRef.current.trim();
+
+        if (finalQuery) {
+          setQuery(finalQuery);
+
+          router.push(
+            `/search?q=${encodeURIComponent(finalQuery)}`
+          );
+        }
+      };
+
+      recognitionRef.current = recognition;
+
       recognition.start();
       setIsListening(true);
-    } catch {
+
+    } catch (error) {
+      console.error("Unable to start voice recognition:", error);
+
+      recognitionRef.current = null;
       setIsListening(false);
-      setMessage("Unable to start the microphone. Please try again.");
+
+      setMessage(
+        "Unable to start voice search. Please check your microphone permissions and try again."
+      );
     }
   };
 
@@ -134,6 +260,13 @@ export default function Home() {
       setMessage("Please enter or speak a property search.");
       return;
     }
+
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+    }
+
+    setIsListening(false);
 
     router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
   };
@@ -185,8 +318,8 @@ export default function Home() {
               />
               {Array.from({ length: 27 }).map((_, index) => {
                 const x = 210 + index * 8;
-                const height = 12 + Math.abs(Math.sin(index * 0.55)) * 55;
-
+                const height =
+                  12 + Math.abs(Math.sin(index * 0.55)) * 55;
 
                 const y1 = Math.round((90 - height / 2) * 100) / 100;
                 const y2 = Math.round((90 + height / 2) * 100) / 100;
@@ -201,7 +334,6 @@ export default function Home() {
                     className="wave-bar"
                   />
                 );
-
               })}
             </svg>
 
@@ -221,7 +353,8 @@ export default function Home() {
               />
               {Array.from({ length: 27 }).map((_, index) => {
                 const x = 20 + index * 8;
-                const height = 12 + Math.abs(Math.sin(index * 0.55)) * 55;
+                const height =
+                  12 + Math.abs(Math.sin(index * 0.55)) * 55;
 
                 return (
                   <line
@@ -245,7 +378,9 @@ export default function Home() {
                 type="button"
                 className="mic-button"
                 onClick={startListening}
-                aria-label={isListening ? "Stop voice search" : "Start voice search"}
+                aria-label={
+                  isListening ? "Stop voice search" : "Start voice search"
+                }
               >
                 <svg
                   viewBox="0 0 48 64"
@@ -296,16 +431,24 @@ export default function Home() {
 
         <div className="hero-floor-glow" />
       </section>
+
       <WhyNynex />
+
       <BudgetDiscovery
         budget={budget}
         onBudgetChange={setBudget}
       />
+
       <LoanExplainer budget={budget} />
+
       <BrowseByBuilder />
+
       <AboutNynex />
+
       <FAQSection />
+
       <Testimonials />
+
       <NewsletterFooter />
     </main>
   );
