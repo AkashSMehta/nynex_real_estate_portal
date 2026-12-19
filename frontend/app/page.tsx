@@ -39,7 +39,7 @@ type SpeechRecognitionInstance = {
 };
 
 type SpeechRecognitionConstructor = {
-  new (): SpeechRecognitionInstance;
+  new(): SpeechRecognitionInstance;
   available?: (options: {
     langs: string[];
     processLocally?: boolean;
@@ -277,31 +277,25 @@ export default function Home() {
       <SiteHeader />
 
       {/* HERO SECTION */}
+      
+      {/* HERO SECTION */}
       <section className="voice-hero">
-        <div className="hero-glow hero-glow-left" />
-        <div className="hero-glow hero-glow-right" />
-
         <div className="hero-content">
-          <div className="eyebrow">
-            <span />
-            <p>VOICE POWERED SEARCH</p>
-            <span />
-          </div>
 
+          {/* MAIN HEADING */}
           <h1 className="hero-heading">
-            Just Ask...
-            <br />
-            We’ll Find Your <em>Perfect Home</em>
+            JUST SAY IT, WE’LL <em>FIND IT.</em>
           </h1>
 
-          <div className="hero-tags">
-            <span>AI Powered Property Search</span>
-            <span>Next Gen Real Estate</span>
-            <span>Technology Driven</span>
-          </div>
+          <p className="hero-subtitle">
+            Tell Nynex what you’re looking for. Discover properties that match your preferences
+            <br className="desktop-break" />
+            through a smarter, voice-powered property experience.
+          </p>
 
           {/* VOICE VISUALIZATION */}
           <div className="voice-visual">
+
             <svg
               className="sound-wave sound-wave-left"
               viewBox="0 0 500 180"
@@ -316,21 +310,19 @@ export default function Home() {
                 d="M0 90 C45 90 55 150 110 135 S175 35 235 90 S300 145 350 90 S420 55 500 90"
                 className="wave-line wave-line-soft"
               />
+
               {Array.from({ length: 27 }).map((_, index) => {
                 const x = 210 + index * 8;
                 const height =
                   12 + Math.abs(Math.sin(index * 0.55)) * 55;
 
-                const y1 = Math.round((90 - height / 2) * 100) / 100;
-                const y2 = Math.round((90 + height / 2) * 100) / 100;
-
                 return (
                   <line
                     key={index}
                     x1={x}
-                    y1={y1}
+                    y1={Math.round((90 - height / 2) * 100) / 100}
                     x2={x}
-                    y2={y2}
+                    y2={Math.round((90 + height / 2) * 100) / 100}
                     className="wave-bar"
                   />
                 );
@@ -351,6 +343,7 @@ export default function Home() {
                 d="M0 90 C45 90 80 55 130 90 S200 145 250 90 S320 35 380 90 S455 150 500 90"
                 className="wave-line wave-line-soft"
               />
+
               {Array.from({ length: 27 }).map((_, index) => {
                 const x = 20 + index * 8;
                 const height =
@@ -369,6 +362,7 @@ export default function Home() {
               })}
             </svg>
 
+            {/* MICROPHONE */}
             <div className={`mic-orbit ${isListening ? "is-listening" : ""}`}>
               <div className="mic-ring mic-ring-one" />
               <div className="mic-ring mic-ring-two" />
@@ -399,17 +393,16 @@ export default function Home() {
             </div>
           </div>
 
+          {/* TAP AND SPEAK */}
           <button
             type="button"
             className={`tap-speak-button ${isListening ? "listening" : ""}`}
             onClick={startListening}
           >
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M2 13h3v6H2zM8 8h3v16H8zM14 3h3v26h-3zM20 10h3v12h-3zM26 13h3v6h-3z" />
-            </svg>
             {isListening ? "Listening... Tap to Stop" : "Tap & Speak"}
           </button>
 
+          {/* SEARCH BAR */}
           <form className="voice-search-form" onSubmit={handleSearch}>
             <input
               type="text"
@@ -422,15 +415,93 @@ export default function Home() {
             <button type="submit">Ask Nynex</button>
           </form>
 
+          {/* SEARCH SUGGESTIONS */}
+          <div className="hero-tags">
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("2 BHK in Borivali");
+                router.push(`/search?q=${encodeURIComponent("2 BHK in Borivali")}`);
+              }}
+            >
+              2 BHK in Borivali
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("Bandra Bay");
+                router.push(`/search?q=${encodeURIComponent("Bandra Bay")}`);
+              }}
+            >
+              Bandra Bay
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("1 BHK Under 80 Lakhs");
+                router.push(`/search?q=${encodeURIComponent("1 BHK Under 80 Lakhs")}`);
+              }}
+            >
+              1 BHK Under 80 Lakhs
+            </button>
+          </div>
+
           {message && (
             <p className="voice-message" role="status">
               {message}
             </p>
           )}
-        </div>
 
-        <div className="hero-floor-glow" />
+          
+          {/* FEATURE CARDS */}
+          <div className="hero-feature-stage">
+
+            <div className="hero-feature-glow" />
+
+            {/* LEFT CARD */}
+            <div className="hero-card hero-card-left">
+              <img
+                src="/images/hero-1.png"
+                alt="Emerging locations"
+              />
+              <div className="hero-card-content">
+                <h2>Emerging<br />Locations</h2>
+                <p>Discover neighborhoods shaping tomorrow.</p>
+              </div>
+            </div>
+
+            {/* CENTRE CARD */}
+            <div className="hero-card hero-card-center">
+              <img
+                src="/images/hero-2.png"
+                alt="AI enabled marketplace"
+              />
+              <div className="hero-card-content">
+                <h2>AI Enabled<br />Marketplace</h2>
+                <p>Search everything with just a voice.</p>
+              </div>
+            </div>
+
+            {/* RIGHT CARD */}
+            <div className="hero-card hero-card-right">
+              <img
+                src="/images/hero-3.jpg"
+                alt="Investment insights"
+              />
+              <div className="hero-card-content">
+                <h2>Investment<br />Insights</h2>
+                <p>Spot opportunities. Make informed moves.</p>
+              </div>
+            </div>
+
+          </div>
+
+
+        </div>
       </section>
+
 
       <WhyNynex />
 
