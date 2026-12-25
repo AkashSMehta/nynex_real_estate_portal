@@ -517,7 +517,6 @@ export default function Home() {
 
       <BrowseByBuilder />
 
-
       <AboutNynex />
 
       <FAQSection />
@@ -525,6 +524,7 @@ export default function Home() {
       <Testimonials />
 
       <NewsletterFooter />
+      
     </main>
   );
 }
