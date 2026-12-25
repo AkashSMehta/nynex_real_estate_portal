@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import NewsletterFooter from "@/components/NewsletterFooter";
@@ -380,7 +380,7 @@ function interpretSearchQuery(searchText: string) {
   };
 }
 
-export default function SearchPage() {
+function SearchPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedDeveloper, setSelectedDeveloper] = useState(
@@ -880,5 +880,23 @@ export default function SearchPage() {
       </section>
       <NewsletterFooter />
     </main>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="search-page">
+          <SiteHeader />
+          <section className="search-content">
+            <p>Loading search...</p>
+          </section>
+          <NewsletterFooter />
+        </main>
+      }
+    >
+      <SearchPageContent />
+    </Suspense>
   );
 }
