@@ -1,0 +1,771 @@
+
+/* =========================================
+   DEVELOPER NETWORK SECTION
+========================================= */
+
+.developer-network-section {
+  width: 100%;
+  padding: 85px 3.5%;
+  background: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.developer-network-section * {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.developer-network-heading {
+  width: 100%;
+  text-align: left;
+  margin: 0 auto 28px;
+}
+
+.developer-network-eyebrow {
+  display: inline-block;
+  color: #477da8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 17px;
+}
+
+.developer-network-heading h2 {
+  margin: 0;
+  color: #17243d;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.developer-network-heading p {
+  margin: 12px 0 0;
+  color: #89919d;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* =========================================
+   NETWORK MAP
+========================================= */
+
+.developer-network-map {
+  position: relative;
+  width: 100%;
+  height: clamp(520px, 43vw, 680px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  isolation: isolate;
+
+  background-color: #071a30;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(3, 18, 37, 0.35),
+      rgba(3, 18, 37, 0.08) 50%,
+      rgba(3, 18, 37, 0.3)
+    ),
+    url("/images/mumbai-network-bg.png");
+
+  background-size: cover;
+  background-position: center 52%;
+  background-repeat: no-repeat;
+
+  box-shadow: 0 25px 65px rgba(12, 35, 62, 0.16);
+}
+
+/* =========================================
+   BACKGROUND OVERLAY
+========================================= */
+
+.network-background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(7, 32, 58, 0.02),
+      rgba(3, 17, 34, 0.22) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(3, 15, 30, 0.25),
+      transparent 50%
+    );
+}
+
+/* =========================================
+   NETWORK CONNECTIONS
+========================================= */
+
+.network-connections {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.network-line {
+  fill: none;
+  stroke: #f3c66e;
+  stroke-width: 1.4;
+  opacity: 0.9;
+  stroke-dasharray: 7 7;
+  animation: network-line-flow 18s linear infinite;
+}
+
+.network-center-ring {
+  fill: none;
+  stroke: #e6bd76;
+  stroke-width: 1.3;
+  opacity: 0.7;
+}
+
+.network-center-ring.outer {
+  stroke: #8bc5e9;
+  opacity: 0.35;
+  stroke-dasharray: 5 9;
+}
+
+@keyframes network-line-flow {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+/* =========================================
+   DEVELOPER MARKERS
+========================================= */
+
+.developer-network-marker {
+  position: absolute;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  max-width: 210px;
+  padding: 10px 15px;
+
+  border: 1px solid rgba(239, 195, 113, 0.75);
+  border-radius: 30px;
+
+  background: rgba(5, 25, 48, 0.94);
+  color: #ffffff;
+
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.25),
+    0 0 10px rgba(239, 195, 113, 0.08);
+}
+
+.developer-network-marker:hover {
+  z-index: 8;
+  background: #d3aa68;
+  border-color: #ffe0a1;
+  color: #10243b;
+
+  transform: translate(-50%, -50%) scale(1.09);
+
+  box-shadow:
+    0 0 20px rgba(255, 194, 91, 0.6),
+    0 0 40px rgba(255, 194, 91, 0.3);
+}
+
+.developer-network-marker:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.developer-marker-dot {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f3c66e;
+
+  box-shadow:
+    0 0 8px #ffc65f,
+    0 0 16px rgba(255, 198, 95, 0.8);
+}
+
+.developer-marker-label {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   CENTRAL NYNEX HUB
+========================================= */
+
+.developer-network-center {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+  left: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 190px;
+  height: 190px;
+
+  border: 1px solid rgba(255, 210, 130, 0.9);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #173f65 0%,
+      #092441 70%,
+      #06182c 100%
+    );
+
+  box-shadow:
+    0 0 25px rgba(255, 192, 90, 0.65),
+    0 0 60px rgba(255, 174, 67, 0.35),
+    0 0 100px rgba(255, 174, 67, 0.18),
+    inset 0 0 30px rgba(90, 168, 214, 0.2);
+
+  transform: translate(-50%, -50%);
+}
+
+.developer-network-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  margin-bottom: 5px;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.4),
+    0 0 35px rgba(255, 198, 95, 0.3);
+}
+
+.developer-network-logo img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.developer-network-center > span {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.developer-network-center small {
+  margin-top: 5px;
+  color: #f0c77e;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   NYNEX DUBAI
+========================================= */
+
+.nynex-dubai-marker {
+  position: absolute;
+  z-index: 6;
+
+  top: 50%;
+  left: 88%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 20px;
+
+  border: 1px solid rgba(239, 195, 113, 0.85);
+  border-radius: 35px;
+
+  background: rgba(5, 25, 48, 0.96);
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow:
+    0 5px 25px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(239, 195, 113, 0.2);
+}
+
+/* =========================================
+   BOTTOM CAPTION
+========================================= */
+
+.network-map-caption {
+  position: absolute;
+  z-index: 7;
+  right: 28px;
+  bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.network-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+
+  border-radius: 50%;
+  background: #61d5a5;
+
+  box-shadow: 0 0 12px #61d5a5;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .developer-network-section {
+    padding: 70px 4%;
+  }
+
+  .developer-network-map {
+    height: 560px;
+  }
+
+  .developer-network-marker {
+    gap: 7px;
+    padding: 8px 11px;
+  }
+
+  .developer-marker-label {
+    font-size: 9px;
+  }
+
+  .developer-network-center {
+    width: 155px;
+    height: 155px;
+  }
+
+  .developer-network-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .developer-network-logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nynex-dubai-marker {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE — SAME FUNCTIONAL MAP
+========================================= */
+
+@media (max-width: 600px) {
+  .developer-network-section {
+    padding: 45px 12px;
+  }
+
+  .developer-network-heading {
+    margin-bottom: 20px;
+  }
+
+  .developer-network-eyebrow {
+    font-size: 9px;
+  }
+
+  .developer-network-heading h2 {
+    font-size: 25px;
+    line-height: 1.25;
+  }
+
+  .developer-network-heading p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* SAME MAP WITH A SMALLER HEIGHT */
+
+  .developer-network-map {
+    width: 100%;
+    height: 460px;
+    border-radius: 13px;
+
+    background-size: cover;
+    background-position: center center;
+  }
+
+  /* KEEP ALL NETWORK CONNECTIONS */
+
+  .network-connections {
+    display: block;
+  }
+
+  .network-line {
+    stroke-width: 1.1;
+    opacity: 0.85;
+    stroke-dasharray: 5 6;
+  }
+
+  .network-center-ring {
+    stroke-width: 1;
+  }
+
+  /* SMALLER DEVELOPER MARKERS */
+
+  .developer-network-marker {
+    z-index: 4;
+
+    width: auto;
+    max-width: none;
+    min-height: 0;
+
+    gap: 4px;
+    padding: 5px 6px;
+
+    border-radius: 20px;
+
+    transform: translate(-50%, -50%);
+  }
+
+  .developer-network-marker:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .developer-marker-dot {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+  }
+
+  .developer-marker-label {
+    font-size: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* CENTRAL NYNEX HUB — ALWAYS VISIBLE */
+
+  .developer-network-center {
+    top: 50%;
+    left: 50%;
+
+    width: 105px;
+    height: 105px;
+
+    z-index: 5;
+  }
+
+  .developer-network-logo {
+    width: 37px;
+    height: 37px;
+    margin-bottom: 3px;
+  }
+
+  .developer-network-logo img {
+    width: 29px;
+    height: 29px;
+  }
+
+  .developer-network-center > span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .developer-network-center small {
+    margin-top: 3px;
+    font-size: 4px;
+    letter-spacing: 0.6px;
+  }
+
+  /* NYNEX DUBAI */
+
+  .nynex-dubai-marker {
+    top: 50%;
+    left: 85%;
+
+    gap: 4px;
+    padding: 6px 7px;
+
+    font-size: 6px;
+    letter-spacing: 0;
+
+    border-radius: 22px;
+  }
+
+  .nynex-dubai-marker .developer-marker-dot {
+    width: 5px;
+    height: 5px;
+    flex-basis: 5px;
+  }
+
+  /* BOTTOM CAPTION */
+
+  .network-map-caption {
+    right: 7px;
+    bottom: 8px;
+
+    gap: 5px;
+    font-size: 5px;
+    letter-spacing: 0.4px;
+  }
+
+  .network-live-dot {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .developer-network-map {
+    height: 420px;
+  }
+
+  .developer-network-marker {
+    padding: 4px 5px;
+    gap: 3px;
+  }
+
+  .developer-marker-label {
+    font-size: 5.5px;
+  }
+
+  .developer-network-center {
+    width: 95px;
+    height: 95px;
+  }
+
+  .developer-network-logo {
+    width: 33px;
+    height: 33px;
+  }
+
+  .developer-network-logo img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .developer-network-center > span {
+    font-size: 10px;
+  }
+
+  .nynex-dubai-marker {
+    left: 85%;
+    padding: 5px 6px;
+    font-size: 5.5px;
+  }
+}
+
+
+/* =========================================
+   UPDATED DEVELOPER NETWORK POSITIONING
+========================================= */
+
+/* SMALLER CENTRAL NYNEX HUB */
+
+.developer-network-center {
+  width: 155px;
+  height: 155px;
+}
+
+.developer-network-logo {
+  width: 58px;
+  height: 58px;
+}
+
+.developer-network-logo img {
+  width: 43px;
+  height: 43px;
+}
+
+.developer-network-center > span {
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+
+.developer-network-center small {
+  font-size: 6px;
+}
+
+/* DUBAI BUTTON - SAME STYLE AS DEVELOPERS */
+
+.nynex-dubai-marker {
+  top: 51%;
+  left: 88%;
+  z-index: 6;
+
+  width: auto;
+  max-width: none;
+  min-height: auto;
+
+  padding: 10px 15px;
+  gap: 9px;
+
+  transform: translate(-50%, -50%);
+}
+
+.nynex-dubai-marker:hover {
+  transform: translate(-50%, -50%) scale(1.09);
+}
+
+/* =========================================
+   MOBILE — SAME NETWORK, SMALLER ELEMENTS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .developer-network-map {
+    height: 460px;
+    background-size: cover;
+    background-position: center center;
+  }
+
+  /* SMALL CENTRAL HUB */
+
+  .developer-network-center {
+    top: 50%;
+    left: 50%;
+    width: 92px;
+    height: 92px;
+  }
+
+  .developer-network-logo {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 2px;
+  }
+
+  .developer-network-logo img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .developer-network-center > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .developer-network-center small {
+    margin-top: 2px;
+    font-size: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* DEVELOPER BUTTONS */
+
+  .developer-network-marker {
+    width: auto;
+    max-width: none;
+    min-height: auto;
+
+    gap: 3px;
+    padding: 5px 6px;
+
+    transform: translate(-50%, -50%);
+  }
+
+  .developer-network-marker:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .developer-marker-dot {
+    width: 4px;
+    height: 4px;
+    flex: 0 0 4px;
+  }
+
+  .developer-marker-label {
+    font-size: 5.5px;
+    white-space: nowrap;
+  }
+
+  /* DUBAI REMAINS ON THE RIGHT */
+
+  .nynex-dubai-marker {
+    top: 51%;
+    left: 88%;
+
+    width: auto;
+    padding: 6px 7px;
+    gap: 4px;
+
+    transform: translate(-50%, -50%);
+  }
+
+  .nynex-dubai-marker:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .nynex-dubai-marker .developer-marker-label {
+    font-size: 6px;
+  }
+
+  /* CAPTION */
+
+  .network-map-caption {
+    right: 8px;
+    bottom: 9px;
+    gap: 5px;
+    font-size: 5px;
+    letter-spacing: 0.5px;
+  }
+}
+

@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import NewsletterFooter from "@/components/NewsletterFooter";
 import "./search.css";
@@ -24,10 +24,12 @@ type SpeechRecognitionInstance = {
 
 type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
 
+
 type Property = {
   id: number;
   slug: string;
   name: string;
+  developer: string;
   location: string;
   locality: string;
   area: string;
@@ -38,6 +40,7 @@ type Property = {
   image: string;
 };
 
+
 // Temporary sample data.
 // These properties will come from the backend/database later.
 // Temporary sample data.
@@ -47,6 +50,7 @@ const properties: Property[] = [
     id: 1,
     slug: "avyaan",
     name: "Avyaan",
+    developer: "Satellite Group",
     location: "Mumbai, Malad West",
     locality: "Malad West",
     area: "Western Suburbs",
@@ -60,6 +64,7 @@ const properties: Property[] = [
     id: 2,
     slug: "premium-residences",
     name: "Premium Residences",
+    developer: "Godrej Properties",
     location: "Mumbai, Andheri West",
     locality: "Andheri West",
     area: "Western Suburbs",
@@ -73,6 +78,7 @@ const properties: Property[] = [
     id: 3,
     slug: "skyline-towers",
     name: "Skyline Towers",
+    developer: "Kalpataru Developers",
     location: "Mumbai, Goregaon East",
     locality: "Goregaon East",
     area: "Western Suburbs",
@@ -86,6 +92,7 @@ const properties: Property[] = [
     id: 4,
     slug: "the-residences",
     name: "The Residences",
+    developer: "Prestige Group",
     location: "Mumbai, Worli",
     locality: "Worli",
     area: "South Mumbai",
@@ -99,6 +106,7 @@ const properties: Property[] = [
     id: 5,
     slug: "luxury-heights",
     name: "Luxury Heights",
+    developer: "Birla Estates",
     location: "Mumbai, South Mumbai",
     locality: "South Mumbai",
     area: "South Mumbai",
@@ -112,6 +120,7 @@ const properties: Property[] = [
     id: 6,
     slug: "urban-living",
     name: "Urban Living",
+    developer: "Adani Realty",
     location: "Mumbai, Dadar",
     locality: "Dadar",
     area: "Central Mumbai",
@@ -228,6 +237,7 @@ function interpretSearchQuery(searchText: string) {
   let location = "";
   let bedroom = "";
   let budget = "";
+  let developer = "";
 
   // Detect bedrooms
   const bedroomMatch = text.match(
@@ -278,35 +288,35 @@ function interpretSearchQuery(searchText: string) {
   ];
 
   broadLocalityNames.forEach((baseName) => {
-  if (text.includes(baseName)) {
+    if (text.includes(baseName)) {
 
-    // Check whether the user mentioned a specific East/West locality.
-    const hasSpecificLocality = allLocalities.some((locality) => {
-      const normalized = locality.toLowerCase();
-
-      return (
-        normalized.startsWith(`${baseName} `) &&
-        text.includes(normalized)
-      );
-    });
-
-    // Only expand into multiple localities when no specific locality was mentioned.
-    if (!hasSpecificLocality) {
-      allLocalities.forEach((locality) => {
+      // Check whether the user mentioned a specific East/West locality.
+      const hasSpecificLocality = allLocalities.some((locality) => {
         const normalized = locality.toLowerCase();
 
-        if (
-          normalized === baseName ||
-          normalized.startsWith(`${baseName} `)
-        ) {
-          if (!detectedLocalities.includes(locality)) {
-            detectedLocalities.push(locality);
-          }
-        }
+        return (
+          normalized.startsWith(`${baseName} `) &&
+          text.includes(normalized)
+        );
       });
+
+      // Only expand into multiple localities when no specific locality was mentioned.
+      if (!hasSpecificLocality) {
+        allLocalities.forEach((locality) => {
+          const normalized = locality.toLowerCase();
+
+          if (
+            normalized === baseName ||
+            normalized.startsWith(`${baseName} `)
+          ) {
+            if (!detectedLocalities.includes(locality)) {
+              detectedLocalities.push(locality);
+            }
+          }
+        });
+      }
     }
-  }
-});
+  });
 
   // Detect zones
   if (
@@ -354,17 +364,28 @@ function interpretSearchQuery(searchText: string) {
     }
   }
 
+  // Detect developer names from typed or spoken searches.
+  const matchedDeveloper = properties.find((property) =>
+    text.includes(property.developer.toLowerCase())
+  );
+
+  developer = matchedDeveloper?.developer || "";
+
   return {
     location,
     localities: detectedLocalities,
     bedroom,
     budget,
+    developer,
   };
 }
 
 export default function SearchPage() {
   const router = useRouter();
-
+  const searchParams = useSearchParams();
+  const [selectedDeveloper, setSelectedDeveloper] = useState(
+    searchParams.get("developer") || ""
+  );
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("");
   const [selectedLocalities, setSelectedLocalities] = useState<string[]>([]);
@@ -398,8 +419,17 @@ export default function SearchPage() {
     setBedroom(interpreted.bedroom);
     setBudget(interpreted.budget);
     setCarpetArea("");
+    setSelectedDeveloper(interpreted.developer);
 
-    router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
+    const params = new URLSearchParams();
+
+    params.set("q", searchQuery);
+
+    if (interpreted.developer) {
+      params.set("developer", interpreted.developer);
+    }
+
+    router.push(`/search?${params.toString()}`);
   };
 
   // Load the search query when arriving from the homepage.
@@ -416,6 +446,7 @@ export default function SearchPage() {
       setSelectedLocalities(interpreted.localities);
       setBedroom(interpreted.bedroom);
       setBudget(interpreted.budget);
+      setSelectedDeveloper(interpreted.developer);
     }
   }, []);
 
@@ -509,6 +540,8 @@ export default function SearchPage() {
 
   // Filter the sample property listings.
   const filteredProperties = properties.filter((property) => {
+    const matchesDeveloper =
+      !selectedDeveloper || property.developer === selectedDeveloper;
     const matchesLocation =
       !location || property.area === location;
 
@@ -548,6 +581,7 @@ export default function SearchPage() {
     }
 
     return (
+      matchesDeveloper &&
       matchesLocation &&
       matchesLocality &&
       matchesBedroom &&
@@ -612,6 +646,32 @@ export default function SearchPage() {
             <option value="South Mumbai">South Mumbai</option>
             <option value="Western Suburbs">Western Suburbs</option>
             <option value="Central Mumbai">Central Mumbai</option>
+          </select>
+
+          {/* DEVELOPER FILTER */}
+          <select
+            value={selectedDeveloper}
+            onChange={(event) => {
+              const developer = event.target.value;
+
+              router.push(
+                developer
+                  ? `/search?developer=${encodeURIComponent(developer)}`
+                  : "/search"
+              );
+            }}
+          >
+            <option value="">All Developers</option>
+
+            {Array.from(
+              new Set(properties.map((property) => property.developer))
+            )
+              .sort()
+              .map((developer) => (
+                <option key={developer} value={developer}>
+                  {developer}
+                </option>
+              ))}
           </select>
 
           {/* LOCATION MULTI-SELECT FILTER */}
@@ -757,7 +817,15 @@ export default function SearchPage() {
 
         {/* RESULTS COUNT */}
         <div className="search-results-heading">
-          <p>Showing {filteredProperties.length} properties</p>
+          <div>
+            <p>Showing {filteredProperties.length} properties</p>
+
+            {selectedDeveloper && (
+              <p className="selected-developer-label">
+                Developer: <strong>{selectedDeveloper}</strong>
+              </p>
+            )}
+          </div>
         </div>
 
         {/* PROPERTY LISTINGS */}

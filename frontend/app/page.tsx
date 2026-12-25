@@ -12,6 +12,7 @@ import FAQSection from "@/components/FAQSection";
 import Testimonials from "@/components/Testimonials";
 import NewsletterFooter from "@/components/NewsletterFooter";
 import SiteHeader from "@/components/SiteHeader";
+import DeveloperNetwork from "@/components/DeveloperNetwork";
 
 type SpeechResultEvent = {
   results: ArrayLike<
@@ -277,7 +278,7 @@ export default function Home() {
       <SiteHeader />
 
       {/* HERO SECTION */}
-      
+
       {/* HERO SECTION */}
       <section className="voice-hero">
         <div className="hero-content">
@@ -454,7 +455,7 @@ export default function Home() {
             </p>
           )}
 
-          
+
           {/* FEATURE CARDS */}
           <div className="hero-feature-stage">
 
@@ -512,7 +513,10 @@ export default function Home() {
 
       <LoanExplainer budget={budget} />
 
+      <DeveloperNetwork />
+
       <BrowseByBuilder />
+
 
       <AboutNynex />
 

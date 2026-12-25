@@ -711,3 +711,15 @@
     width: 100%;
   }
 }
+
+.selected-developer-label {
+  margin-top: 6px;
+  color: #64748b;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+}
+
+.selected-developer-label strong {
+  color: #17243d;
+  font-weight: 700;
+}
